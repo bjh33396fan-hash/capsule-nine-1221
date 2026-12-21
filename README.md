@@ -1,5 +1,9 @@
 # CAPSULE No. 9 — mail the key out to unlock the door
 
+[![make.fun · best-escape-room-game-20261221-1600](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/bjh33396fan-hash/capsule-nine-1221/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/bjh33396fan-hash/capsule-nine-1221/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+
 **12 shifts · 36 locks · 72 dead letters · 36 tools · 4 endings**
 
 Noor, 19, works the night shift alone in the pneumatic tube exchange. At midnight the pressure
