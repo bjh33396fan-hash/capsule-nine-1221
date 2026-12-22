@@ -3,13 +3,13 @@
 //-and-steam sounds, and sets up the four screenshot states. Any key or click starts shift 1.
 import { newGame, startGame, startShift, readLetter, pressKey, turnDial, setRoute,
   sendCapsule, keepKey, walkOut, finalChoice, hint, tick, say } from './world.js';
-import { draw, HOT, W, H } from './render.js';
+import { draw, HOT, LETTER_RECTS, KEY_CELLS, W, H } from './render.js';
 
 const canvas = document.getElementById('game');
 canvas.width = W; canvas.height = H;
 const c = canvas.getContext('2d');
 const g = newGame();
-g.noorX = 540; g.noorTargetX = 540;
+g.noorX = 520; g.noorTargetX = 520;
 
 const img = {};
 let loaded = 0;
@@ -42,11 +42,9 @@ const inRect = (x, y, r) => x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r
 
 function click(x, y, now) {
   if (g.screen !== 'play') { startGame(g, now); beep(520, 0.12); return; }
-  // dead-letter rows
-  if (inRect(x, y, HOT.letters)) {
-    const i = Math.floor((y - 298) / 32);
-    if (i >= 0 && i < 6) { readLetter(g, i, now); beep(560, 0.07); }
-    return;
+  // dead-letter envelopes on the desk front
+  for (let i = 0; i < 6; i++) {
+    if (inRect(x, y, LETTER_RECTS[i])) { readLetter(g, i, now); beep(560, 0.07); return; }
   }
   if (inRect(x, y, HOT.wall)) { // sorting wall: next unread clue letter
     const next = [0, 1, 2].find((i) => !g.lettersRead.includes(i));
@@ -56,8 +54,7 @@ function click(x, y, now) {
   const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9, null, 0, null];
   for (let i = 0; i < 12; i++) {
     if (digits[i] === null) continue;
-    const dx = 1062 + (i % 3) * 66, dy = 432 + Math.floor(i / 3) * 42;
-    if (x >= dx && x <= dx + 60 && y >= dy && y <= dy + 38) { sfx(pressKey(g, digits[i], now)); return; }
+    if (inRect(x, y, KEY_CELLS[i])) { sfx(pressKey(g, digits[i], now)); return; }
   }
   if (inRect(x, y, HOT.dialMinus)) { sfx(turnDial(g, -15, now)); return; }
   if (inRect(x, y, HOT.dialPlus) || inRect(x, y, HOT.boiler)) { sfx(turnDial(g, 15, now)); return; }
@@ -73,7 +70,7 @@ function click(x, y, now) {
     sfx(keepKey(g, now)); return;
   }
   if (inRect(x, y, HOT.door)) { sfx(walkOut(g, now)); return; }
-  g.noorTargetX = Math.max(320, Math.min(860, x));
+  g.noorTargetX = Math.max(300, Math.min(880, x));
 }
 
 canvas.addEventListener('pointerdown', (e) => {
@@ -86,8 +83,8 @@ window.addEventListener('keydown', (e) => {
   if (g.screen !== 'play') { startGame(g, now); return; }
   const k = e.key.toLowerCase();
   if (/^[0-9]$/.test(k)) sfx(pressKey(g, Number(k), now));
-  else if (k === 'a' || k === 'arrowleft') { if (g.stage === 2) sfx(turnDial(g, -15, now)); else g.noorTargetX = Math.max(320, g.noorTargetX - 90); }
-  else if (k === 'd' || k === 'arrowright') { if (g.stage === 2) sfx(turnDial(g, 15, now)); else g.noorTargetX = Math.min(860, g.noorTargetX + 90); }
+  else if (k === 'a' || k === 'arrowleft') { if (g.stage === 2) sfx(turnDial(g, -15, now)); else g.noorTargetX = Math.max(300, g.noorTargetX - 90); }
+  else if (k === 'd' || k === 'arrowright') { if (g.stage === 2) sfx(turnDial(g, 15, now)); else g.noorTargetX = Math.min(880, g.noorTargetX + 90); }
   else if (k === 'q') setRoute(g, 0, now);
   else if (k === 'w') setRoute(g, 1, now);
   else if (k === 'e') setRoute(g, 2, now);
@@ -104,13 +101,13 @@ function setupShot(name) {
     readLetter(g, 0, now); readLetter(g, 1, now); readLetter(g, 2, now);
     pressKey(g, 9, now); pressKey(g, 4, now); pressKey(g, 1, now);
     g.dial = 40; turnDial(g, 0, now); // locks 1+2 open, route stage
-    g.openLetter = -1; g.pressure = 3; g.route = 1; g.noorX = 540; g.noorTargetX = 540;
+    g.openLetter = -1; g.pressure = 3; g.route = 1; g.noorX = 520; g.noorTargetX = 520;
     g.inventory = ['exit key', 'brass valve', 'red tag', 'oil can', 'route stamp'];
     say(g, 'Locks 1 and 2 open. Mail the key OUT — or stay locked in.', now);
   } else if (name === 'clue') {
     readLetter(g, 0, now); readLetter(g, 1, now); readLetter(g, 2, now);
     pressKey(g, 9, now); pressKey(g, 4, now);
-    g.openLetter = 2; g.noorX = 540; g.noorTargetX = 540;
+    g.openLetter = 2; g.noorX = 520; g.noorTargetX = 520;
     say(g, 'Three house numbers in plain sight: 9-4-1. The keypad wants them in order.', now);
   } else if (name === 'crisis') {
     g.shift = 6; startShift(g, now);
@@ -119,7 +116,7 @@ function setupShot(name) {
     g.dial = 90; turnDial(g, 0, now);
     g.openLetter = -1; g.pressure = 4; g.capsule = 1; g.capsuleAnim = 0.55;
     g.inventory = ['exit key', 'valve wheel', 'route map', 'mother\'s stamp', 'final seal'];
-    g.noorX = 540; g.noorTargetX = 540;
+    g.noorX = 520; g.noorTargetX = 520;
     say(g, 'Pressure 4/5 — one wrong branch bursts the tube. SEND the key away, or keep it and stay?', now);
   } else if (name === 'escape') {
     g.shift = 11; g.shiftsDone = 12; g.inventory = ['exit key', 'brass valve', 'route map', 'mother\'s stamp', 'recipient label', 'final seal', 'tube whistle', 'the last letter'];

@@ -22,7 +22,7 @@ choose: send her mother's last letter and walk free, or keep it and become the a
 
 One room, one frame, three locks a shift:
 
-1. **Read the dead letters** (click the list or the sorting wall). Three are red-tagged clues
+1. **Read the dead letters** (click the big envelopes on the desk or the sorting wall). Three are red-tagged clues
    in plain sight; their house numbers, in order, are the keypad code — deduced, never guessed.
 2. **Keypad → Lock 1.** Click the digits (or type them).
 3. **Pressure dial → Lock 2.** Click the wheel / − / + (or ←/→) until the needle rests in the green.

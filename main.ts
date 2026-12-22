@@ -3,8 +3,9 @@
 // exchange; the only exit key rides in capsule No. 9, so each shift she reads the dead letters
 // her vanished mother re-addressed, cracks a keypad lock and a pressure-dial lock, then mails
 // the key OUT through the tube so it unlocks the third lock from outside — or keeps it and
-// stays locked in while pressure climbs. One room in a single frame, three labelled locks, a
-// red-tagged clue in plain sight, keypad and dial, and an inventory bar, every shift.
+// stays locked in while pressure climbs. One room filling the whole frame, the huge steel
+// door with three labelled locks bolted on it, a red-tagged clue in plain sight on the
+// sorting wall, brass keypad and pressure gauge in the furniture, and an inventory strip.
 // This program (Node 22, standard library only) hands in the game/ folder beside it — plain
 // static files a desktop browser loads offline, no network request — copies game/ and
 // screenshots/ to /output and writes /output/dossier.json with the vendored make.fun library.

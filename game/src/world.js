@@ -21,7 +21,7 @@ export function newGame() {
     startedAt: 0,
     dawn: 240, // seconds to the dawn seal, per shift
     inventory: [],
-    noorX: 300, noorTargetX: 300,
+    noorX: 520, noorTargetX: 520,
     message: '',
     messageAt: 0,
     ending: null,
@@ -80,8 +80,9 @@ export function readLetter(g, i, now) {
 }
 
 export function pressKey(g, digit, now) {
+  g.openLetter = -1;
   if (g.stage !== 1) { say(g, g.stage === 0 ? 'The keypad is dark. Read the red-tagged dead letters first.' : 'Lock 1 is already open.', now); return; }
-  g.noorTargetX = 1010;
+  g.noorTargetX = 880;
   g.codeEntry.push(digit);
   if (g.codeEntry.length < 3) return;
   const want = shiftOf(g).code;
@@ -96,8 +97,9 @@ export function pressKey(g, digit, now) {
 }
 
 export function turnDial(g, delta, now) {
+  g.openLetter = -1;
   if (g.stage !== 2) { say(g, g.stage < 2 ? 'The dial wheel is chained until Lock 1 opens.' : 'Lock 2 is already open.', now); return; }
-  g.noorTargetX = 820;
+  g.noorTargetX = 700;
   g.dial = Math.max(-60, Math.min(120, g.dial + delta));
   if (Math.abs(g.dial - shiftOf(g).dial) <= 14) {
     g.locks[1] = true; g.stage = 3;
@@ -113,8 +115,9 @@ export function setRoute(g, route, now) {
 }
 
 export function sendCapsule(g, now) {
+  g.openLetter = -1;
   if (g.stage !== 3) { say(g, g.stage < 3 ? 'The tube mouth is shut until Locks 1 and 2 open.' : 'The door is already open.', now); return; }
-  g.noorTargetX = 640;
+  g.noorTargetX = 560;
   g.capsule = 1; g.capsuleAnim = 0;
   if (g.route === shiftOf(g).route) {
     g.locks[2] = true; g.stage = 4;
