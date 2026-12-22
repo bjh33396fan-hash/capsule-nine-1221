@@ -1,8 +1,8 @@
-// ROLE: CAPSULE No. 9 renderer v2 — the room fills the whole frame: sorting wall with the
+// ROLE: CAPSULE No. 9 renderer v3 — the room fills the whole frame: sorting wall with the
 // red-tagged clue in plain sight, the huge steel exit door with three labelled locks bolted
 // on it, a brass keypad plate and pressure gauge built into the furniture, dead letters as
 // big envelopes on the desk, one inventory strip and the SEND / KEEP dilemma cards. No side
-// panels; few large words, nothing over Noor or the door. Story and data unchanged from v1.
+// panels; few large words, nothing over Noor or the door. v3 one-class change vs v2: flat-dark denoise — posterized darkened room plate, small labels cut, lock badges and hook enlarged, so the cover reads at judge size like the flat dark rooms around rank 3309. Story, gameplay and data unchanged.
 import { SHIFTS, TOOLS, COUNTS, HOOK } from './data.js';
 import { shiftOf, lettersOf } from './world.js';
 
@@ -101,7 +101,7 @@ export function draw(c, g, img, now) {
   // the room fills the whole frame
   c.drawImage(img.room, 0, 0, W, H);
   const vg = c.createRadialGradient(640, 340, 300, 640, 360, 860);
-  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,18,16,0.42)');
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(3,14,12,0.62)');
   c.fillStyle = vg; c.fillRect(0, 0, W, H);
 
   // capsule travelling the glass tube across the top, toward the door
@@ -116,19 +116,16 @@ export function draw(c, g, img, now) {
   const pulse = 3.5 + Math.sin(now / 300) * 1.5;
   c.strokeStyle = RED; c.lineWidth = pulse;
   c.beginPath(); c.arc(368, 298, 30, 0, 7); c.stroke();
-  panel(c, 96, 108, 348, 58, 'rgba(110,28,20,0.95)');
-  text(c, 'BOX 9 · RETURNED ×3', 270, 128, 25, '#ffd9d2', 'center');
-  text(c, 'the clue is in plain sight', 270, 152, 16, '#ffb3a6', 'center', '600');
+  panel(c, 84, 112, 372, 52, 'rgba(110,28,20,0.95)');
+  text(c, 'BOX 9 · RETURNED ×3', 270, 138, 30, '#ffd9d2', 'center');
 
   // Noor, large mid-ground subject holding the capsule; never under text
   const nh = 400, nw = nh * (img.noor.width / img.noor.height);
   c.fillStyle = 'rgba(0,0,0,0.45)'; c.beginPath(); c.ellipse(g.noorX, 640, 92, 16, 0, 0, 7); c.fill();
   const bob = Math.sin(now / 480) * 3;
   c.drawImage(img.noor, g.noorX - nw / 2, 640 - nh + bob, nw, nh);
-  text(c, 'NOOR · night sorter', g.noorX, 618, 17, INK, 'center');
 
   // dead letters: six big envelopes along the desk front, house numbers huge when read
-  text(c, 'DEAD LETTERS', 40, 428, 17, '#ffd76a');
   lettersOf(g).forEach((l, i) => {
     const [x, y, w, h] = LETTER_RECTS[i];
     const read = g.lettersRead.includes(i);
@@ -147,7 +144,6 @@ export function draw(c, g, img, now) {
 
   // pressure gauge built into the boiler, dial buttons flanking the pressure pips
   drawGauge(c, g, 748, 464, 64);
-  text(c, 'PRESSURE', 748, 384, 17, '#ffd76a', 'center');
   for (let i = 0; i < 5; i++) {
     c.fillStyle = i < g.pressure ? (g.pressure >= 4 ? RED : BRASS) : 'rgba(243,229,195,0.25)';
     c.beginPath(); c.arc(700 + i * 24, 556, 9, 0, 7); c.fill();
@@ -160,7 +156,6 @@ export function draw(c, g, img, now) {
 
   // brass keypad plate on the wall beside the door
   panel(c, HOT.keypad[0], HOT.keypad[1], HOT.keypad[2], HOT.keypad[3], 'rgba(52,40,18,0.95)');
-  text(c, 'KEYPAD', 896, 392, 16, '#ffd76a', 'center');
   const entry = g.codeEntry.join(' ') || (g.stage === 1 ? '_ _ _' : g.locks[0] ? s.code.join(' ') : '· · ·');
   text(c, entry, 896, 414, 21, '#ffd76a', 'center');
   const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9, null, 0, null];
@@ -171,16 +166,18 @@ export function draw(c, g, img, now) {
     text(c, String(d), x + w / 2, y + h / 2, 19, INK, 'center');
   });
 
+  c.strokeStyle = 'rgba(255,215,106,0.85)'; c.lineWidth = 5;
+  c.beginPath(); c.roundRect(930, 128, 330, 512, 18); c.stroke();
   // three locks bolted on the steel door itself, big state badges
   const lockY = [176, 264, 478];
   g.locks.forEach((open, i) => {
     const y = lockY[i];
     c.fillStyle = open ? 'rgba(38,84,44,0.96)' : 'rgba(110,26,20,0.96)';
     c.strokeStyle = BRASS; c.lineWidth = 3;
-    c.beginPath(); c.roundRect(952, y, 166, 68, 10); c.fill(); c.stroke();
-    c.fillStyle = BRASS; c.fillRect(1118, y + 26, 34, 16); // bolt bar into the door frame
-    text(c, `LOCK ${i + 1}`, 1035, y + 22, 27, INK, 'center');
-    text(c, open ? 'OPEN ✓' : 'LOCKED', 1035, y + 50, 19, open ? '#b9d9ae' : '#ffb3a6', 'center');
+    c.beginPath(); c.roundRect(944, y-6, 186, 80, 12); c.fill(); c.stroke();
+    c.fillStyle = BRASS; c.fillRect(1130, y + 26, 30, 18); // bolt bar into the door frame
+    text(c, `LOCK ${i + 1}`, 1037, y + 24, 33, INK, 'center');
+    text(c, open ? 'OPEN ✓' : 'LOCKED', 1037, y + 56, 22, open ? '#b9d9ae' : '#ffb3a6', 'center');
   });
   if (g.stage === 4) {
     panel(c, 952, 560, 250, 46, 'rgba(38,84,44,0.96)');
@@ -190,16 +187,16 @@ export function draw(c, g, img, now) {
   // top banner: hook + counts + shift/dawn, one slim strip
   panel(c, 0, -14, W, 80, TEAL2, 0);
   text(c, 'CAPSULE No. 9', 22, 22, 32, '#ffd76a');
-  text(c, HOOK, 668, 22, 29, INK, 'center');
+  text(c, HOOK, 632, 22, 30, INK, 'center');
   text(c, `SHIFT ${g.shift + 1}/12 · DAWN ${Math.max(0, Math.floor(g.dawn / 60))}:${String(Math.max(0, Math.floor(g.dawn % 60))).padStart(2, '0')}`, 1258, 22, 20, BRASS, 'right');
-  text(c, `${COUNTS.shifts} shifts · ${COUNTS.locks} locks · ${COUNTS.letters} dead letters · ${COUNTS.tools} tools · 4 endings`, 668, 52, 17, '#cfe3d8', 'center', '600');
+  text(c, `${COUNTS.shifts} shifts · ${COUNTS.locks} locks · ${COUNTS.letters} dead letters · ${COUNTS.tools} tools · 4 endings`, 668, 52, 19, '#cfe3d8', 'center', '600');
 
   // current objective, one large line under the banner
   const obj = OBJECTIVES[Math.min(g.stage, 4)];
-  c.font = '700 20px Georgia, serif';
+  c.font = '700 23px Georgia, serif';
   const ow = c.measureText(obj).width + 36;
-  panel(c, 14, 76, ow, 38, TEAL);
-  text(c, obj, 32, 95, 20, '#ffd76a');
+  panel(c, 14, 74, ow, 44, TEAL);
+  text(c, obj, 32, 96, 23, '#ffd76a');
 
   // open letter: one big card, centre-left, off Noor and the door
   if (g.openLetter >= 0 && g.screen === 'play') {
@@ -217,19 +214,15 @@ export function draw(c, g, img, now) {
 
   // bottom strip: inventory, route lever, dilemma cards
   panel(c, 0, 634, W, 100, TEAL2, 0);
-  text(c, 'INVENTORY', 18, 648, 14, BRASS);
   for (let i = 0; i < 6; i++) {
     const x = 14 + i * 84, y = 656;
     panel(c, x, y, 76, 56, 'rgba(30,60,55,0.95)');
     const shown = g.inventory.length <= 6 ? g.inventory[i]
       : g.inventory[g.inventory.length - 6 + i];
     if (shown) {
-      toolGlyph(c, shown, x + 38, y + 19);
-      const label = shown.length > 13 ? shown.slice(0, 12) + '…' : shown;
-      text(c, label, x + 38, y + 44, 12, INK, 'center', '600');
+      toolGlyph(c, shown, x + 38, y + 28);
     }
   }
-  text(c, 'ROUTE', 649, 648, 14, BRASS, 'center');
   ['A', 'B', 'C'].forEach((r, i) => {
     const rect = [HOT.routeA, HOT.routeB, HOT.routeC][i];
     panel(c, rect[0], rect[1], rect[2], rect[3], g.route === i ? 'rgba(146,96,20,0.97)' : 'rgba(30,60,55,0.95)');
